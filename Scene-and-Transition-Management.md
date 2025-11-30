@@ -12,7 +12,7 @@ Required scenes live in global space for the duration of the application, these 
 
 Wrapper scenes are useful for scenes that "wrap" a subset of scenes, useful for having a scene that has an object to store data that gets carried between scenes. These scenes only get unloaded if a main scene isn't wrapped by a scene, for example if a Wrapper Scene named `WrapperA` wraps both Main Scenes named `MainX` and `MainY` but not `MainZ` switching from `MainX` to `MainZ` will unload `WrapperA` and switching back from `MainZ` to `MainY` will automatically load `WrapperA` 
 
-<img width="1122" height="372" alt="image" src="https://github.com/user-attachments/assets/487bca3a-1835-4991-ac8e-391ae9cad2ad" />
+<img width="562" height="188" alt="image" src="https://github.com/user-attachments/assets/a45bea6c-b687-472f-91d9-8f93bff84810" />
 
 # Getting Started
 
