@@ -1,6 +1,6 @@
-Welcome to the SnowdramaUnityCore wiki!
+# Snowdrama's Unity Toolkit:
 
-Each tool has individual pages so please check those for how to use them!
+Each tool has individual pages so please check those for how to use them:
 
 * [Scene Management](./Scene-and-Transition-Management) - A way to manage scenes and transitions.
 * [Messages](./Messages) - A set of tools used to send type safe messages to other objects remotely.
