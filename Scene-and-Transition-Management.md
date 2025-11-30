@@ -97,7 +97,7 @@ IMPORTANT: leave the the Message Hub Name as "TransitionDriver" for this, it nee
 
 The SceneController doesn't need config here since it's all in the SceneControllerJSON.json file!
 
-# Using the tool
+# Using the SceneController
 
 There's a few ways, and a few helpers to help you along The first is just using it in code
 
