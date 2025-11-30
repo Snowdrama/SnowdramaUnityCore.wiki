@@ -96,3 +96,57 @@ IMPORTANT: leave the the Message Hub Name as "TransitionDriver" for this, it nee
 <img width="500" height="137" alt="image" src="https://github.com/user-attachments/assets/7916af4a-001b-4c67-9a8a-cc76a022075b" />
 
 The SceneController doesn't need config here since it's all in the SceneControllerJSON.json file!
+
+# Using the tool
+
+There's a few ways, and a few helpers to help you along The first is just using it in code
+
+## Going to a scene in Code
+```cs
+public class Player : MonoBehaviour
+{
+    int health = 100;
+
+    public void Update()
+    {
+        if(health <= 0)
+        {
+            SceneController.GoToScene("GameOver");    
+        }
+    }
+}
+```
+Using the static `SceneController.GoToScene()` function will let you go to any scene defined as a main scene in the SceneControllerJSON 
+
+
+## Using a UI Button
+Sometimes you want a button in your UI to take you to a scene like in the main menu!
+
+To do that we have a very simple ScriptableObject called the `SceneController_TransitionKeyObject` which lets you define the SceneName in a ScriptableObject and then use that Object reference to trigger going to the scene with `GoToScene()`
+
+The ScriptableObject is very simple: 
+<img width="489" height="144" alt="image" src="https://github.com/user-attachments/assets/fefc6235-9526-4ee9-b7f4-31bb710285d3" />
+
+
+Once Made Just bind the `GoToScene()` function to the on click of a button in the UI:
+<img width="475" height="106" alt="image" src="https://github.com/user-attachments/assets/68fafe7f-b5f4-434d-891e-554140c224c5" />
+
+
+You can also use this in a script like this:
+<img width="492" height="155" alt="image" src="https://github.com/user-attachments/assets/05668bd3-cb16-40fc-9393-cfb9566cca9a" />
+```cs
+public class Player : MonoBehaviour
+{
+    [SerializeField] SceneController_TransitionKeyObject GoToGameOver;
+    int health = 100;
+
+    public void Update()
+    {
+        if(health <= 0)
+        {
+            GoToGameOver.GoToScene();    
+        }
+    }
+}
+```
+This can sometimes be preferable, as you then don't need to hard-code the scene name, as well is multiple places in the game can reference the same object. 
