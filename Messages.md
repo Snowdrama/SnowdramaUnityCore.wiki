@@ -72,8 +72,9 @@ public class MySender : MonoBehaviour
 }
 ```
 
-If it's not being called regularly you can also just use `GetOnce` insead of `Get`
+If you're calling it often it's more performant to keep a reference to the message object
 
+However If it's not being called regularly you can also just use `GetOnce` insead of `Get`
 ```cs
 public class MySender : MonoBehaviour
 {
