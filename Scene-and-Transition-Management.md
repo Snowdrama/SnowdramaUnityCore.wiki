@@ -24,16 +24,16 @@ You can find that in the right click menu under `Create -> Snowdrama -> Transiti
 
 If we examine the created json you can see it's broken into the 3 parts, as well as having a console message toggle.
 
-### Required Scenes
+## Required Scenes
 Required scenes are easy and straightforward, by default we put a `RequiredScene` in just because we will need a place to put our `SceneController` and `TransitionController` We'll set this up later
-```
+```json
 "RequiredScenes": [
     "RequiredScene"
 ]
 ```
-### Wrapper Scenes
+## Wrapper Scenes
 For wrapper scenes we have a few settings:
-```
+```json
 {
     "Name": "SaveGameManager",
     "ReloadIfSceneExists": false,
@@ -50,9 +50,9 @@ For wrapper scenes we have a few settings:
 * `ReloadIfSceneExists` just tells us when transferring from one main scene to another, should the wrapper also get reloaded, usually this is false but the option is there in case it's required for some use case I didn't think of. 
 * Finally we have dependencies, which just define if the wrapper need a wrapper, in the example my `GameDataScene` relies on my `SaveGameManager` this is just an example but if you want to understand why you can later check out my [Save game system](./Save-game)
 ```
-### Main Scenes
+## Main Scenes
 This is where the meat of your game will live. 
-```
+```json
 {
     "Name": "MainMenuScene",
     "ReloadIfSceneExists": true,
@@ -63,4 +63,29 @@ This is where the meat of your game will live.
         "SwirlTransition"
     ]
 },
+{
+    "Name": "Level1",
+    "ReloadIfSceneExists": true,
+    "Dependencies": [
+        "GameDataManager"
+    ],
+    "AllowedTransitions": [
+        "CheckerboardTransition"
+    ]
+},
 ```
+Here's a quick rundown of the options:
+
+* The name is just the name of the scene, again like wrapper scenes this MUST be the same as the scene name and MUST be added to the build profile before it will work
+* `ReloadIfSceneExists` just tells us if we try loading the same scene should it unload and then load it again(like calling `GoToScene("Level1")` to restart a level) this is usually true for main scenes.
+* Dependencies is here to define what scenes should be loaded for this scene. In the example you can see the main menu has a dependency on the `SaveGameManager`(so the main menu can load save games) and then the level relies on `GameDataManager` and `SaveGameManager`, `GameDataManager` is the dependency in my case of all levels, since that's where things like how many lives you have, or your score lives. 
+* Allowed Transitions is used for the Transition Manager which we'll get to later, but these names let you do things like have `"BattleTransition"` that will only show when entering a battle!
+
+# Requried Scene Setup
+
+For this we can set up a hirearchy like this:
+
+* SceneRoot
+    * SceneController -> With a SceneController Component
+    * Canvas -> With a TransitionManager
+        * ImageFadeTransition -> With a ImageFadeTransition Component
