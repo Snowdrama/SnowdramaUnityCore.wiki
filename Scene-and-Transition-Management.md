@@ -33,9 +33,6 @@ Required scenes are easy and straightforward, by default we put a `RequiredScene
 ```
 ### Wrapper Scenes
 For wrapper scenes we have a few settings:
-* The name is the name of the scene this MUST be the same as the scene name and MUST be added to the build profile before it will work
-* `ReloadIfSceneExists` just tells us when transferring from one main scene to another, should the wrapper also get reloaded, usually this is false but the option is there in case it's required for some use case I didn't think of. 
-* Finally we have dependencies, which just define if the wrapper need a wrapper, in the example my `GameDataScene` relies on my `SaveGameManager` this is just an example but if you want to understand why you can later check out my [Save game system](./Save-game)
 ```
 {
     "Name": "SaveGameManager",
@@ -49,7 +46,21 @@ For wrapper scenes we have a few settings:
         "SaveGameManager"
     ]
 }
+* The name is the name of the scene this MUST be the same as the scene name and MUST be added to the build profile before it will work
+* `ReloadIfSceneExists` just tells us when transferring from one main scene to another, should the wrapper also get reloaded, usually this is false but the option is there in case it's required for some use case I didn't think of. 
+* Finally we have dependencies, which just define if the wrapper need a wrapper, in the example my `GameDataScene` relies on my `SaveGameManager` this is just an example but if you want to understand why you can later check out my [Save game system](./Save-game)
 ```
 ### Main Scenes
 This is where the meat of your game will live. 
+```
+{
+    "Name": "MainMenuScene",
+    "ReloadIfSceneExists": true,
+    "Dependencies": [
+        "SaveGameManager"
+    ],
+    "AllowedTransitions": [
+        "SwirlTransition"
+    ]
+},
 ```
