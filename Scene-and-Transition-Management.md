@@ -125,15 +125,18 @@ Sometimes you want a button in your UI to take you to a scene like in the main m
 To do that we have a very simple ScriptableObject called the `SceneController_TransitionKeyObject` which lets you define the SceneName in a ScriptableObject and then use that Object reference to trigger going to the scene with `GoToScene()`
 
 The ScriptableObject is very simple: 
+
 <img width="489" height="144" alt="image" src="https://github.com/user-attachments/assets/fefc6235-9526-4ee9-b7f4-31bb710285d3" />
 
-
 Once Made Just bind the `GoToScene()` function to the on click of a button in the UI:
+
 <img width="475" height="106" alt="image" src="https://github.com/user-attachments/assets/68fafe7f-b5f4-434d-891e-554140c224c5" />
 
 
 You can also use this in a script like this:
+
 <img width="492" height="155" alt="image" src="https://github.com/user-attachments/assets/05668bd3-cb16-40fc-9393-cfb9566cca9a" />
+
 ```cs
 public class Player : MonoBehaviour
 {
