@@ -152,4 +152,4 @@ public class Player : MonoBehaviour
     }
 }
 ```
-This can sometimes be preferable, as you then don't need to hard-code the scene name, as well is multiple places in the game can reference the same object. 
+This can sometimes be preferable, as you then don't need to hard-code the scene name, and multiple places in your game can reference the same ScriptableObject making refactoring easier if the scene name changes. 
