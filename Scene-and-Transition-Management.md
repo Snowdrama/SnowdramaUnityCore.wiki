@@ -83,9 +83,16 @@ Here's a quick rundown of the options:
 
 # Requried Scene Setup
 
-For this we can set up a hirearchy like this:
+I traditionally set up my Required Scene like this, though I also often add a CinemachineCamera to the scene as well as an EventSystem not shown here.
 
-* SceneRoot
-    * SceneController -> With a SceneController Component
-    * Canvas -> With a TransitionManager
-        * ImageFadeTransition -> With a ImageFadeTransition Component
+<img width="266" height="177" alt="image" src="https://github.com/user-attachments/assets/281a2e68-ebaf-4980-97f1-fc4a1c3c92f5" />
+
+The SceneController and TransitionDriver GameObject's just have the script of the same name. The Canvas is just a normal canvas, with the sort order cranked all the way to max(32767) And then the objects inside the canvas are Images with various materials using a Transition Script. I have some built in variants like ImageFade, Pixelate, Checkerboard, and Swirl you can check out in the package folder under TransitionAssets.
+
+On the TransitionDriver be sure to assign the Canvas, and CurrentTransition once you have a transition set up.
+
+IMPORTANT: leave the the Message Hub Name as "TransitionDriver" for this, it needs to be named that for the SceneController to talk to it. This is here as the transition tool can also be used locally in a scene for things like local transitions, but this tutorial won't cover this use case, for now ensure you DON'T Change the hub name. 
+
+<img width="500" height="137" alt="image" src="https://github.com/user-attachments/assets/7916af4a-001b-4c67-9a8a-cc76a022075b" />
+
+The SceneController doesn't need config here since it's all in the SceneControllerJSON.json file!
