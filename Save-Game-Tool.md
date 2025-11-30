@@ -1,6 +1,4 @@
-This will eventually go over save games but right now It's empty
-
-Someone donate me breakfast and I'll prioritize spending that day writing how it works lol
+This will eventually go over save games but right now I haven't had time to flesh this out. 
 
 For now the short version is, make a `SaveGameManager` scene and add a `SaveManager` to it. Then create a `GameDataManager` scene and add a GameData component there. 
 
@@ -12,4 +10,4 @@ When GameData is loaded it will automatically read from `SaveManager` any loaded
 
 To load data call `SaveManager.LoadGame(int saveSlot)` to load a specific save slot, and that will get stored so `GameData` can pick it up when `GameDataManager` loads. 
 
-There will be more documentation later when I have time to really write it all down
+There will be more documentation later when I have time to really write it all down.
