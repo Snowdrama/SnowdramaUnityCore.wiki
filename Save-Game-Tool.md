@@ -1,8 +1,8 @@
 This will eventually go over save games but right now I haven't had time to flesh this out. 
 
-For now the short version is, make a `SaveGameManager` scene and add a `SaveManager` to it. Then create a `GameDataManager` scene and add a GameData component there. 
+For now the short version is, make a `SaveGameManager` scene and add a `SaveManager` to it. Then create a `GameDataManager` scene and add a `GameData` component there. This setup is kind of explained in the [Scene Management](./Scene-and-Transition-Management) section. These scenes should be Wrapers, `SaveGameManager` wraps around `GameDataManager`and every scene should be wrapped by `GameDataManager`
 
-During gameplay you can write anything that needs to get serialized using `GameData.SetFloat(string, float)` or one of the other Set functions to store the data, this lives in the `GameDataManager` scene as long as you don't quit the game. Then
+During gameplay you can write anything that needs to get serialized using `GameData.SetFloat(string, float)` or one of the other Set functions to store the data, this lives in the `GameDataManager` scene as long as you don't quit the game.
 
 Then you can call `SaveManager.SaveGame()` to write the current GameData to a save game.
 
