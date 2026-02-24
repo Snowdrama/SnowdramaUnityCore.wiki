@@ -5,6 +5,7 @@ Each tool has individual pages so please check those for how to use them:
 * [Audio](./Sound-Effects-&-Music) - Tools for easily managing music and sounds for simple games.
 * [Options](./Options) - A way to implement options into your game that doesn't use PlayerPrefs.
 * [Tags](./Tags) - A simple tagging system for fast bulk object look-ups.
+* [Object Pooling](./Object-Pooling) - A basic class for pooling objects
 * [Springs](./Springs) - A tool for doing UI Juice with springs.
 * [Timer](./Timer-Tool) - A tool that covers a lot of boilerplate for timing things.
 
