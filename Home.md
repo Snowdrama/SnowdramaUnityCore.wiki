@@ -1,5 +1,3 @@
-# Snowdrama's Unity Toolkit:
-
 Each tool has individual pages so please check those for how to use them:
 
 * [Scene Management](./Scene-and-Transition-Management) - A way to manage scenes and transitions.
