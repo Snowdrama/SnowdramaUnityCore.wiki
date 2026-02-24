@@ -75,6 +75,9 @@ public class MySender : MonoBehaviour
 If you're calling it often it's more performant to keep a reference to the message object
 
 However If it's not being called regularly you can also just use `GetOnce` insead of `Get`
+
+> [!IMPORTANT]
+> It's important to use Get ONLY if you are caching, and later you are returning with `Messages.Return<MyFirstMessage>()` because the Messages system uses ref counting to help manage memory, so it will free things that have no users left If you use `Get` instead of `GetOnce` the application will never free the memory and you could get effectively a memory leak by never freeing unused message objects or message hubs. 
 ```cs
 public class MySender : MonoBehaviour
 {
