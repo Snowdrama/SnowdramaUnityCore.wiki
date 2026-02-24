@@ -76,7 +76,7 @@ If you're calling it often it's more performant to keep a reference to the messa
 
 However If it's not being called regularly you can also just use `GetOnce` insead of `Get`
 
-> [!IMPORTANT]
+> [!WARNING]
 > It's important to use Get ONLY if you are caching, and later you are returning with `Messages.Return<MyFirstMessage>()` because the Messages system uses ref counting to help manage memory, so it will free things that have no users left If you use `Get` instead of `GetOnce` the application will never free the memory and you could get effectively a memory leak by never freeing unused message objects or message hubs. 
 ```cs
 public class MySender : MonoBehaviour
@@ -134,6 +134,9 @@ This lets you use a pool of health bar objects, you Register the enemy as needin
 
 Sometimes however you don't have a global pool of things, like the health bar pool example, but you still want decoupling that's unique per entity. To do this you use a MessageHub. MessageHubs work similar to normal messages, when you use `Messages.Get<Something>();` you're actually pulling from a default "Global" MessageHub. 
 
+> [!WARNING]
+> Reminder to pay attention to the `OnDisable` sections and correctly return any cached uses of the messages to avoid memory leaks.
+
 But lets say you want decoupling without a singleton, then you want a Message Hub, this will allow you to use a message without needing to pass the user string like in the Message Register/Update/Unregister Pattern 
 
 Basically similar to messages you can get a message hub and then instead of using the static `Messages.Get<SomeMessageType>()` you instead use the hub:
@@ -147,6 +150,7 @@ An example might be having a switch interact with another object like a door, yo
 public class OpenDoorMessage : AMessage {}
 public class CloseDoorMessage : AMessage {}
 ```
+
 
 Now all switch types can use the open or close door to interact with doors. 
 
