@@ -4,6 +4,8 @@ There's also options for things like AutoRestart that allows the timer to keep g
 
 Here's a small example of a particle system that fires ever 0.5f seconds. Note that on setup we set AutoStart and AutoRestart to true so it will continue without needing manually call start or restart.
 ```cs
+using Snowdrama.Timer;
+
 /// <summary>
 /// Triggers a particle system every 0.5 seconds
 /// </summary>
@@ -30,6 +32,8 @@ public class TimedExplosion : MonoBehaviour
 
 Here's a second more complex example that makes a gun shoot every 0.5 seconds while the mouse button is held. 
 ```cs
+using Snowdrama.Timer;
+
 public class Gun : MonoBehaviour
 {
     private Timer myTimer;
