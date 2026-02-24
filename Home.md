@@ -11,7 +11,7 @@ This page has some basic overview:
 These pages aren't finished yet, consider [sponsoring the project](https://ko-fi.com/snowdrama) so I can continue to improve the project!
 * [Options](./Options) - A way to implement options into your game that doesn't use PlayerPrefs.
 * [Modals](./Modals) - A set of scripts to make setting up modals/alerts super easy.
-* [Audio](./Audio) - Tools for easily managing music and sounds for simple games.
+* [Audio](./Sound-Effects-&-Music) - Tools for easily managing music and sounds for simple games.
 * [Extensions](./Extensions) - A set of helper/extension functions I found useful.
 * [Springs](./Springs) - A tool for doing UI Juice with springs.
 * [Tags](./Tags) - A simple tagging system for fast bulk object look-ups.
