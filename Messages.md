@@ -131,7 +131,7 @@ This lets you use a pool of health bar objects, you Register the enemy as needin
 
 Sometimes however you don't have a global pool of things, like the health bar pool example, but you still want decoupling that's unique per entity. To do this you use a MessageHub. MessageHubs work similar to normal messages, when you use `Messages.Get<Something>();` you're actually pulling from a default "Global" MessageHub. 
 
-But lets say you want decoupling without a singleton, then you want a Message Hub, this will allow you to use a message without needing to pass the user string like in the [[#Message Register/Update/Unregister Pattern]] 
+But lets say you want decoupling without a singleton, then you want a Message Hub, this will allow you to use a message without needing to pass the user string like in the Message Register/Update/Unregister Pattern 
 
 Basically similar to messages you can get a message hub and then instead of using the static `Messages.Get<SomeMessageType>()` you instead use the hub:
 ```cs
