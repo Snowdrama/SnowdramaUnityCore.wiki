@@ -32,6 +32,8 @@ Springs need to be updated in the update function with the delta time, and this 
 ```
 This all comes together as a script that can do something like this "SpringyButton" helper class that goes on a UI Button
 ```cs
+using Snowdrama.Spring;
+
 public class SpringyButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public SpringConfiguration springConfig;
