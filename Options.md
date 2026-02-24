@@ -1,4 +1,3 @@
-## Options
 Options are very simple ways to do player settings, there's a bunch of stuff built around them like audio management and such built in, but for things like input settings and difficulty this can also be used.
 
 There is a file in resources that have the default option file, this will get loaded and written the first time the player loads the game. 
