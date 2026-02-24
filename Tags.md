@@ -7,6 +7,7 @@ First you can use the Tags component and just apply tags there, the tags are cas
 Once assigned, this game object will automatically register with the tag specified. 
 
 Here we assign the 'Enemy' Tag using the tag component. 
+
 <img width="464" height="149" alt="image" src="https://github.com/user-attachments/assets/eaa9e0c7-5d12-480a-b022-7a72fa5bdf7c" />
 
 ### Registering with a Script
