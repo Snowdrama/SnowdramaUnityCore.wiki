@@ -154,3 +154,10 @@ public class Player : MonoBehaviour
 }
 ```
 This can sometimes be preferable, as you then don't need to hard-code the scene name, and multiple places in your game can reference the same ScriptableObject making refactoring easier if the scene name changes. 
+
+# Known Issues
+Currently there's one known issue, unfortunately the "ReloadIfExists" setting currently doesn't work properly for wrapper scenes and should always be false, If set to true, due to some stuff with Unity and it's Async Load/Unload logic, it will cancel the unload of a scene if a Load of the same scene is triggered before completion. Leading to 2 copies of the wrapper scene. 
+
+This setting should remain true on for normal scenes, though this may be an issue there, and I haven't tested for it. 
+
+Unfortunately fixing it will require a major overhaul to add async/await to the system to ensure the unloads are complete before starting the scene loading. But I don't want to break anything right now as It's not a high priority fix. 
