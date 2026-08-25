@@ -8,8 +8,6 @@ Each tool has individual pages so please check those for how to use them:
 * [Object Pooling](./Object-Pooling) - A basic class for pooling objects
 * [Springs](./Springs) - A tool for doing UI Juice with springs.
 * [Timer](./Timer-Tool) - A tool that covers a lot of boilerplate for timing things.
-
-This page has some basic overview:
 * [Save Games](./Save-Game-Tool) - A opinionated way to do save games for most games.
 
 These pages aren't finished yet, consider [sponsoring the project](https://ko-fi.com/snowdrama) so I can continue to improve the project!
@@ -18,3 +16,10 @@ These pages aren't finished yet, consider [sponsoring the project](https://ko-fi
 * [Spline](./Spline) - An alternative spline implementation for 2D and 3D
 * [Text Particles](./Text-Particles) - Helpers for easy 2D text particles
 * [Procedural-Map-Tool](./Procedural-Map-Tool) - A set of tools for applying processes to a 2D grid of bools to produce a randomized map.
+* [Loot Tables](./loot-table) - A useful tool for managing loot tables in things like RPGs
+
+There is also some things that aren't documented yet as they're too new
+* [Int/Float/Double Option](./selector-option) - A useful wrapper for doing a selection of a value. 
+* [Translation](./translation) - Basic translation tools for easily managing the current language and doing some basic text replacements
+* [StackList](./stack-list) - A list that can be interacted with like a stack overcomes some odd issues with stacks and itterators
+* [TablesList](./table-list) - A generic collection for binding A-to-B in a list and keeping them in sync, during add/removed 
