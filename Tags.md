@@ -17,12 +17,24 @@ Sometimes you want to do this in a script to ensure it's done on everything that
 An example of this might be again enemies or bullets. To do that you just call:
 
 ```cs
-	private void OnEnable()
-	{
-		TagObjects.RegisterTaggedObject("Enemy", this.gameObject);
-	}
-	private void OnDisable()
-	{
-		TagObjects.UnregisterTaggedObject("Enemy", this.gameObject);
-	}
+private void OnEnable()
+{
+	TagObjects.RegisterTaggedObject("Enemy", this.gameObject);
+}
+private void OnDisable()
+{
+	TagObjects.UnregisterTaggedObject("Enemy", this.gameObject);
+}
 ```
+
+# Getting Objects
+You can get objects using a tag by using the static function to get all things with a tag. 
+
+Anything that's been registered correctly should be returned as a list. 
+
+```cs
+private void DoSomething()
+{
+    var allEnemies = TagObjects.GetObjectsByTag("Enemy");
+    //do something to all enemies
+}
