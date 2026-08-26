@@ -38,3 +38,9 @@ private void DoSomething()
     var allEnemies = TagObjects.GetObjectsByTag("Enemy");
     //do something to all enemies
 }
+```
+
+# The Tag class
+You can also use the tag class to check for a specific tag, The tag system is better than the built in Unity tag system because you can have multiple tags on a single object. 
+
+This allows you to use tags as a way to mark identifiable properties. For example, you may use tags to define enemies as various classes like tank or support. You could also use it on things like colliders in order to determine their material type for playing audio. 
