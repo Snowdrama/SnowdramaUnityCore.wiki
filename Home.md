@@ -9,6 +9,7 @@ Each tool has individual pages so please check those for how to use them:
 * [Springs](./Springs) - A tool for doing UI Juice with springs.
 * [Timer](./Timer-Tool) - A tool that covers a lot of boilerplate for timing things.
 * [Save Games](./Save-Game-Tool) - A opinionated way to do save games for most games.
+* [Selectables](./Selectables) - a helpful wrapper for making things like options selectors
 
 These pages aren't finished yet, consider [sponsoring the project](https://ko-fi.com/snowdrama) so I can continue to improve the project!
 * [Modals](./Modals) - A set of scripts to make setting up modals/alerts super easy.
